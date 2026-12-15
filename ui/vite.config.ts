@@ -533,8 +533,9 @@ export default function controlUiViteConfig(options: { outDir?: string } = {}): 
       // Keep CI/onboard logs clean; the app chunk is split into stable runtime buckets above.
       chunkSizeWarningLimit: 1024,
     },
+    preview: { host: "127.0.0.1" },
     server: {
-      host: true,
+      host: "127.0.0.1",
       port: 5173,
       strictPort: true,
     },
@@ -546,6 +547,10 @@ export default function controlUiViteConfig(options: { outDir?: string } = {}): 
       controlUiAssetManifestPlugin(buildOutDir),
       {
         name: "control-ui-dev-stubs",
+        // CLI options are merged before this hook. Keep --host local too.
+        config() {
+          return { server: { host: "127.0.0.1" }, preview: { host: "127.0.0.1" } };
+        },
         configureServer(server) {
           server.middlewares.use(bootstrapConfigPath, (_req, res) => {
             res.setHeader("Content-Type", "application/json");

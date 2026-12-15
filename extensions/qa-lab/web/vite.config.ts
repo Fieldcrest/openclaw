@@ -5,6 +5,17 @@ import { defineConfig } from "vite";
 export default defineConfig({
   root: path.resolve(import.meta.dirname),
   base: "./",
+  preview: { host: "127.0.0.1" },
+  server: { host: "127.0.0.1" },
+  plugins: [
+    {
+      name: "qa-lab-loopback",
+      // CLI options are merged before this hook. Keep --host local too.
+      config() {
+        return { server: { host: "127.0.0.1" }, preview: { host: "127.0.0.1" } };
+      },
+    },
+  ],
   resolve: {
     alias: {
       "openclaw/plugin-sdk/error-runtime": path.resolve(
